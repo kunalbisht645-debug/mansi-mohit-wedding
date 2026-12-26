@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>शुभ विवाह निमंत्रण | मानसी संग मोहित</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #fffcf2;
+      --haldi-soft: #fef3c7;
+      --haldi-gold: #d97706;
+      --gold-border: #e5b84b;
+      --sage-light: #e6f4ea;
+      --mehndi-deep: #14532d;
+      --sindoor: #991b1b;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: #f3ead8;
+      color: var(--text-main);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body.locked { overflow: hidden; height: 100vh; height: 100dvh; }
+
+    /* ================= LIGHT ROYAL MOBILE SHELL ================= */
+    .mobile-shell {
+      width: 100%;
+      max-width: 450px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      background-color: var(--bg-ivory);
+      /* Subtle light Kumauni watermark texture */
+      background-image:
+        linear-gradient(180deg, rgba(255, 252, 242, 0.88), rgba(254, 243, 199, 0.85)),
+        url('kumaoni-bg.jpg');
+      background-size: 100% auto;
+      background-attachment: fixed;
+      box-shadow: 0 0 45px rgba(120, 80, 20, 0.22);
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    /* ================= 1. 3D KUMAUNI DOOR ENTRANCE ================= */
+    .door-stage {
+      position: fixed;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%; max-width: 450px;
+      height: 100vh; height: 100dvh;
+      z-index: 1000;
+      perspective: 1800px;
+      display: flex;
+      overflow: hidden;
+      transition: opacity 0.8s ease 1.3s, visibility 0.8s ease 1.3s;
+    }
+    .door-stage.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .door-panel {
+      width: 50%; height: 100%;
+      background-color: #fff8e7;
+      background-image: url('door.jpg');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      transition: transform 1.6s cubic-bezier(0.32, 0, 0.15, 1);
+      transform-style: preserve-3d;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.28);
+    }
+    .door-left { background-position: left center; transform-origin: left center; border-right: 2px solid var(--gold-border); }
+    .door-right { background-position: right center; transform-origin: right center; border-left: 2px solid var(--gold-border); }
+    .door-stage.opened .door-left { transform: rotateY(-118deg); }
+    .door-stage.opened .door-right { transform: rotateY(118deg); }
+
+    .door-ui {
+      position: absolute; inset: 0; z-index: 1010;
+      background: linear-gradient(180deg, rgba(255,252,242,0.72) 0%, rgba(255,252,242,0.12) 48%, rgba(255,252,242,0.88) 100%);
+      display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center;
+      padding: 38px 20px 46px; text-align: center;
+      transition: opacity 0.45s ease;
+    }
+    .door-stage.opened .door-ui { opacity: 0; }
+
+    .light-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--gold-border);
+      padding: 6px 18px; border-radius: 30px;
+      color: var(--sindoor); font-size: 0.92rem; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .open-btn {
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      border-radius: 50px;
+      font-family: 'Yatra One', serif;
+      font-size: 1.22rem; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.45);
+      animation: pulseBtn 1.9s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ================= 2. AIRY VARMALA HERO ================= */
+    .varmala-hero {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 18px 14px 16px;
+      border-bottom: 3px solid var(--gold-border);
+    }
+
+    .varmala-bg {
+      position: absolute; inset: 0;
+      background-image: url('varmala.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      animation: kenBurns 16s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+    @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+    .hero-top-glass {
+      position: relative; z-index: 3;
+      width: 95%;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(140, 90, 20, 0.16);
+    }
+
+    .hero-title {
+      font-family: 'Yatra One', serif;
+      font-size: 1.65rem;
+      color: var(--mehndi-deep);
+      line-height: 1.15;
+    }
+    .hero-names {
+      font-family: 'Rozha One', serif;
+      font-size: 1.95rem;
+      color: var(--sindoor);
+      margin-top: 2px;
+    }
+    .hero-date {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 14px;
+      background: var(--sage-light);
+      color: var(--mehndi-deep);
+      border: 1px solid #86efac;
+      border-radius: 20px;
+      font-size: 0.85rem; font-weight: 700;
+    }
+
+    /* Countdown Strip */
+    .countdown-strip {
+      position: relative; z-index: 3;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; width: 100%;
+    }
+    .time-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 7px 2px;
+      font-size: 0.74rem; font-weight: 700;
+      color: var(--text-muted);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+    .time-box span {
+      display: block; font-size: 1.25rem; font-weight: 800; color: var(--sindoor);
+    }
+
+    /* ================= 3D SCROLL REVEAL CARDS ================= */
+    .content-wrap {
+      padding: 12px 12px 34px;
+      position: relative;
+      z-index: 5;
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(140, 95, 25, 0.12);
+      /* 3D entrance state */
+      opacity: 0;
+      transform: perspective(1000px) rotateX(16deg) translateY(34px) scale(0.96);
+      transform-origin: center top;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+      will-change: transform, opacity;
+    }
+    .card-3d.show {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    .section-title {
+      font-family: 'Yatra One', serif;
+      font-size: 1.48rem;
+      color: var(--sindoor);
+      margin-bottom: 6px;
+    }
+
+    /* ================= 3. 3D FLIP CEREMONY DECK ================= */
+    .ceremony-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .ceremony-tabs::-webkit-scrollbar { display: none; }
+
+    .c-tab {
+      flex: 1 0 auto;
+      padding: 8px 13px;
+      border-radius: 25px;
+      background: var(--haldi-soft);
+      color: var(--mehndi-deep);
+      border: 1.5px solid var(--gold-border);
+      font-family: inherit;
+      font-size: 0.85rem; font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .c-tab.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: #d97706;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.32);
+    }
+
+    /* 3D Flip Container */
+    .flip-perspective {
+      perspective: 1200px;
+      width: 100%;
+    }
+
+    .poster-viewer {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-ivory);
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+    }
+
+    /* 3D Flip Mid-State */
+    .poster-viewer.flipping {
+      transform: rotateY(88deg) scale(0.92);
+      opacity: 0.4;
+    }
+
+    .poster-img {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    .poster-info-card {
+      position: relative; z-index: 3;
+      width: 86%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      transform: translateZ(30px);
+    }
+
+    .p-date {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--mehndi-deep);
+      border: 1px solid #86efac;
+      padding: 3px 12px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .p-title {
+      font-family: 'Yatra One', serif;
+      font-size: 1.55rem; color: var(--sindoor);
+      line-height: 1.2;
+    }
+    .p-details {
+      margin-top: 6px;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* ================= 4. 3D SHIV-PARVATI HANDS ================= */
+    .hands-stage {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold-border);
+      background: #f3f4f6;
+      margin: 10px 0;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+    .hand-layer {
+      position: absolute; inset: 0;
+      background-image: url('hands.jpg');
+      background-size: cover; background-position: center;
+      transition: transform 3.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .hands-stage.resetting .hand-layer,
+    .hands-stage.resetting .union-glow { transition: none !important; }
+
+    .hand-shiv {
+      -webkit-clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%);
+      clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%);
+      transform: translate(-32%, -18%) rotate(-8deg) scale(1.06);
+    }
+    .hand-parvati {
+      -webkit-clip-path: polygon(55.5% 0, 100% 0, 100% 100%, 43.5% 100%);
+      clip-path: polygon(55.5% 0, 100% 0, 100% 100%, 43.5% 100%);
+      transform: translate(32%, 18%) rotate(8deg) scale(1.06);
+    }
+    .hands-stage.joined .hand-shiv,
+    .hands-stage.joined .hand-parvati { transform: translate(0, 0) rotate(0deg) scale(1.01); }
+
+    .union-glow {
+      position: absolute; top: 46%; left: 52%;
+      width: 135px; height: 135px;
+      transform: translate(-50%, -50%) scale(0.2);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 196, 0.96) 0%, rgba(245, 158, 11, 0.55) 45%, transparent 75%);
+      opacity: 0; pointer-events: none;
+      transition: opacity 1.2s ease 3s, transform 1.4s ease 3s;
+      mix-blend-mode: screen;
+    }
+    .hands-stage.joined .union-glow {
+      opacity: 1; transform: translate(-50%, -50%) scale(1.45);
+      animation: auraPulse 2.8s ease-in-out 4.2s infinite;
+    }
+    @keyframes auraPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.72; }
+      50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+    }
+
+    .bless-btn {
+      width: 100%; margin-top: 8px;
+      padding: 12px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: var(--mehndi-deep);
+      border: 1.5px solid var(--haldi-gold);
+      border-radius: 12px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+      transition: transform 0.15s;
+    }
+    .bless-btn:active { transform: scale(0.96); }
+
+    /* ================= 5. COUPLE & VINEET (NO DARSHANABHILASHI) ================= */
+    .person-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--gold-border);
+      border-left: 5px solid var(--haldi-gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .person-name { font-family: 'Rozha One', serif; font-size: 1.5rem; color: var(--sindoor); }
+    .person-sub { font-size: 0.86rem; font-weight: 600; color: var(--text-main); line-height: 1.45; margin-top: 2px; }
+
+    .vivansh-note {
+      background: var(--haldi-soft);
+      color: var(--sindoor);
+      border: 1.5px dashed var(--haldi-gold);
+      padding: 10px 12px; border-radius: 12px;
+      font-family: 'Yatra One', serif; font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .vineet-block {
+      text-align: left; font-size: 0.9rem; line-height: 1.55;
+      margin-bottom: 10px; padding: 12px;
+      background: var(--sage-light);
+      border-left: 4px solid var(--mehndi-deep);
+      border-radius: 10px;
+      color: var(--text-main);
+    }
+    .vineet-block strong { color: var(--mehndi-deep); font-size: 0.98rem; }
+
+    .rsvp-box {
+      background: var(--bg-ivory);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .rsvp-input {
+      width: 100%; padding: 9px 10px;
+      margin-top: 6px; margin-bottom: 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px; font-family: inherit; font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .action-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; padding: 11px 8px; border-radius: 10px;
+      font-weight: 700; font-size: 0.88rem;
+      background: var(--haldi-soft); color: var(--mehndi-deep);
+      border: 1.5px solid var(--gold-border);
+    }
+    .action-btn.whatsapp {
+      grid-column: span 2; background: #16a34a; color: #ffffff;
+      border: none; font-size: 0.95rem; cursor: pointer; font-family: inherit;
+    }
+
+    .music-btn {
+      position: fixed; bottom: 16px; right: 16px; z-index: 900;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #ffffff; color: var(--sindoor);
+      border: 2px solid var(--gold-border); font-size: 1.2rem; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .petal {
+      position: fixed; top: -20px; width: 13px; height: 13px;
+      background: radial-gradient(circle, #fde047, #f59e0b);
+      border-radius: 50% 0 50% 50%; opacity: 0.92;
+      pointer-events: none; z-index: 950;
+      animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+  </style>
+</head>
+<body class="locked">
+
+  <audio id="bgMusic" loop>
+    <source src="mangal-geet.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="mobile-shell">
+
+    <!-- ================= 1. 3D KUMAUNI DOOR ================= -->
+    <div class="door-stage" id="doorStage">
+      <div class="door-panel door-left"></div>
+      <div class="door-panel door-right"></div>
+      <div class="door-ui">
+        <div class="light-pill">॥ ॐ श्री गणेशाय नमः ॥</div>
+        <div>
+          <h2 style="font-family:'Rozha One',serif; color:var(--sindoor); font-size:2.15rem; text-shadow:0 2px 12px #fff; margin-bottom:14px;">
+            मानसी संग मोहित
+          </h2>
+          <button class="open-btn" onclick="openDoors()">द्वार खोलें ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. VARMALA HERO + COUNTDOWN ================= -->
+    <section class="varmala-hero">
+      <div class="varmala-bg"></div>
+      <div class="hero-top-glass">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--haldi-gold);">॥ ॐ श्री गणेशाय नमः ॥</div>
+        <div class="hero-title">शुभ पाणिग्रहण संस्कार</div>
+        <div class="hero-names">आयु० मानसी संग चि० मोहित</div>
+        <div class="hero-date">9 फरवरी 2027 • काशीपुर (उत्तराखंड)</div>
+      </div>
+      <div class="countdown-strip" id="countdown"></div>
+    </section>
+
+    <main class="content-wrap">
+
+      <!-- ================= 3. 3D FLIPPING CEREMONY DECK ================= -->
+      <section class="card-3d show">
+        <h3 class="section-title">मांगलिक कार्यक्रम (टैप करें ✨)</h3>
+        <div class="ceremony-tabs">
+          <button class="c-tab active" onclick="switchCeremony(0, this)">🌿 मेहन्दी</button>
+          <button class="c-tab" onclick="switchCeremony(1, this)">💛 हल्दी</button>
+          <button class="c-tab" onclick="switchCeremony(2, this)">🎶 संगीत</button>
+          <button class="c-tab" onclick="switchCeremony(3, this)">🔥 विवाह</button>
+          <button class="c-tab" onclick="switchCeremony(4, this)">🪔 विदाई</button>
+        </div>
+
+        <div class="flip-perspective">
+          <div class="poster-viewer" id="posterViewer">
+            <div class="poster-img" id="posterImg"></div>
+            <div class="poster-info-card">
+              <div class="p-date" id="pDate"></div>
+              <div class="p-title" id="pTitle"></div>
+              <div class="p-details" id="pDetails"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. ANIMATED SHIV-PARVATI HANDS ================= -->
+      <section class="card-3d">
+        <h3 class="section-title">शिव-पार्वती मंगल मिलन</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">
+          विघ्न हरन मंगल करन श्री गणपति महाराज। प्रथम निमन्त्रण आपको पूरन कीजो काज॥
+        </p>
+
+        <div class="hands-stage" id="handsStage" onclick="replayHands()">
+          <div class="hand-layer hand-shiv"></div>
+          <div class="hand-layer hand-parvati"></div>
+          <div class="union-glow"></div>
+        </div>
+
+        <button class="bless-btn" onclick="sendBlessing()">
+          🌸 वर-वधू को आशीर्वाद एवं पुष्प वर्षा दें (<span id="blessCount">108</span>)
+        </button>
+      </section>
+
+      <!-- ================= 5. BRIDE & GROOM DETAILS ================= -->
+      <section class="card-3d">
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;">
+          <img src="kalash.jpg" alt="कलश" style="width:44px; height:44px; border-radius:50%; border:2px solid var(--gold-border); object-fit:cover;">
+          <h3 class="section-title" style="margin:0;">वर-वधू परिचय</h3>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5;">
+          परमपिता परमेश्वर व पित्रों के आशीर्वाद से <strong>स्व० श्रीमती हरुली देवी एवं स्व० श्री प्रेम सिंह बिष्ट</strong> की सुपौत्री
+        </p>
+        <div class="person-box">
+          <div class="person-name">आयु० मानसी बिष्ट</div>
+          <div class="person-sub">सुपुत्री: श्रीमती अनीता बिष्ट एवं श्री दीवान सिंह बिष्ट</div>
+        </div>
+        <div class="person-box">
+          <div class="person-name">चि० मोहित नेगी</div>
+          <div class="person-sub">सुपुत्र: श्रीमती पुष्पा देवी एवं श्री वीरेन्द्र सिंह नेगी (कृष्णा नगर कालौनी, शिवलालपुर डल्लू, काशीपुर)</div>
+        </div>
+      </section>
+
+      <!-- ================= 6. VINEET, VIVANSH & INTERACTIVE RSVP ================= -->
+      <section class="card-3d">
+        <div class="vivansh-note">✨ "मेरी बुआ की शादी में जरूर-जरूर आना" — विवांश ✨</div>
+
+        <div class="vineet-block">
+          <strong>विनीत:</strong><br>
+          श्रीमती अनीता बिष्ट एवं श्री दीवान सिंह बिष्ट<br>
+          नि० ग्राम लक्ष्मीपुर लच्छी, धनौरी, काशीपुर, जिला उधम सिंह नगर (उत्तराखंड)
+        </div>
+
+        <div class="rsvp-box">
+          <strong style="font-size:0.94rem; color:var(--sindoor);">💌 अपनी उपस्थिति (RSVP) दर्ज करें:</strong>
+          <input type="text" id="guestName" class="rsvp-input" placeholder="आपका शुभ नाम लिखें..." />
+          <select id="guestCount" class="rsvp-input">
+            <option value="सपरिवार">सपरिवार सम्मिलित होंगे</option>
+            <option value="2 सदस्य">2 सदस्य</option>
+            <option value="4 सदस्य">4 सदस्य</option>
+          </select>
+          <button class="action-btn whatsapp" style="width:100%;" onclick="sendWhatsAppRSVP()">
+            💬 WhatsApp पर शुभकामनाएं / RSVP भेजें
+          </button>
+        </div>
+
+        <div class="btn-grid">
+          <a class="action-btn" href="tel:+919012538402">📞 9012538402</a>
+          <a class="action-btn" href="tel:+919368905989">📞 9368905989</a>
+          <a class="action-btn" style="grid-column: span 2;" href="https://maps.google.com/?q=Laxmipur+Lachhi+Dhanauri+Kashipur+Uttarakhand" target="_blank">
+            📍 निवास स्थान लोकेशन (Google Maps)
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔇</button>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const handsStage = document.getElementById("handsStage");
+    let isPlaying = false;
+    let handsAnimated = false;
+    let blessings = 108;
+
+    function openDoors() {
+      document.getElementById("doorStage").classList.add("opened");
+      document.body.classList.remove("locked");
+      burstPetals(20);
+      setInterval(() => createPetal(), 700);
+      initObservers();
+      bgMusic.play().then(() => { isPlaying = true; musicBtn.textContent = "🔊"; }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isPlaying) { bgMusic.pause(); musicBtn.textContent = "🔇"; isPlaying = false; }
+      else { bgMusic.play().then(() => { musicBtn.textContent = "🔊"; isPlaying = true; }).catch(() => {}); }
+    }
+
+    const ceremonies = [
+      { img: "mehndi.jpg", date: "7 फरवरी 2027 • रविवार", title: "मेहन्दी उत्सव", details: "🕒 सांय 7 बजे<br>📍 हमारे निवास स्थान पर" },
+      { img: "haldi.jpg", date: "8 फरवरी 2027 • सोमवार", title: "गणेश पूजा एवं हल्दी", details: "🕒 प्रातः 8 बजे<br>💛 हल्दी के पावन रंगों का उत्सव" },
+      { img: "sangeet.jpg", date: "8 फरवरी 2027 • सोमवार", title: "महिला संगीत एवं न्यूतेर", details: "🎶 महिला संगीत — सांय 3 बजे<br>🪔 न्यूतेर — रात्रि 8 बजे" },
+      { img: "varmala.jpg", date: "9 फरवरी 2027 • मंगलवार", title: "शुभ विवाह एवं बारात", details: "🎺 स्वागत बारात — सांय 7 बजे<br>🍽️ प्रीतिभोज — रात्रि 8 बजे<br>🔥 शुभ विवाह — शुभ लग्नानुसार" },
+      { img: "steps.jpg", date: "10 फरवरी 2027 • बुधवार", title: "शुभ विदाई", details: "🕒 प्रातः 5 बजे<br>🙏 आपके आशीर्वाद की आकांक्षा" }
+    ];
+
+    // 3D Flip Transition on Tab Switch
+    function switchCeremony(idx, btn) {
+      const viewer = document.getElementById("posterViewer");
+      viewer.classList.add("flipping");
+      document.querySelectorAll(".c-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      setTimeout(() => {
+        const c = ceremonies[idx];
+        document.getElementById("posterImg").style.backgroundImage = `url('${c.img}')`;
+        document.getElementById("pDate").textContent = c.date;
+        document.getElementById("pTitle").textContent = c.title;
+        document.getElementById("pDetails").innerHTML = c.details;
+        viewer.classList.remove("flipping");
+      }, 280);
+    }
+    switchCeremony(0);
+
+    function sendBlessing() {
+      blessings++;
+      document.getElementById("blessCount").textContent = blessings;
+      burstPetals(18);
+      replayHands();
+    }
+
+    function createPetal() {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = (3 + Math.random() * 3.5) + "s";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 7000);
+    }
+    function burstPetals(count) {
+      for (let i = 0; i < count; i++) setTimeout(createPetal, i * 45);
+    }
+
+    function initObservers() {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".card-3d").forEach(el => revealObs.observe(el));
+
+      const handsObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting && !handsAnimated) {
+            handsAnimated = true;
+            setTimeout(() => handsStage.classList.add("joined"), 300);
+          }
+        });
+      }, { threshold: 0.35 });
+      handsObs.observe(handsStage);
+    }
+
+    function replayHands() {
+      handsStage.classList.add("resetting");
+      handsStage.classList.remove("joined");
+      void handsStage.offsetWidth;
+      requestAnimationFrame(() => {
+        handsStage.classList.remove("resetting");
+        setTimeout(() => handsStage.classList.add("joined"), 80);
+      });
+    }
+
+    function sendWhatsAppRSVP() {
+      const name = document.getElementById("guestName").value.trim() || "हमारा परिवार";
+      const count = document.getElementById("guestCount").value;
+      const msg = `नमस्ते! मैं ${name} (${count}) मानसी और मोहित के शुभ विवाह में सम्मिलित होकर वर-वधू को आशीर्वाद देने अवश्य आऊंगा/आऊंगी। हार्दिक शुभकामनाएँ! 🌸`;
+      window.open(`https://wa.me/919012538402?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    const target = new Date("2027-02-09T19:00:00+05:30").getTime();
+    function updateCountdown() {
+      const diff = target - Date.now();
+      if (diff <= 0) return;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("countdown").innerHTML = `
+        <div class="time-box"><span>${d}</span>दिन</div>
+        <div class="time-box"><span>${h}</span>घंटे</div>
+        <div class="time-box"><span>${m}</span>मिनट</div>
+        <div class="time-box"><span>${s}</span>सेकंड</div>
+      `;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
